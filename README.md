@@ -1,34 +1,86 @@
-## Target iOS Case Study
-You have been given control over an iOS project that was originally a proof-of-concept project. The original developer of the project has since moved on to a new team,
-and Target has asked you to turn the project into an application that the company could release to the public.
+🛍️ Target Deals App (iOS Case Study)
 
-The goal of the app is to display a list of deals currently offered by Target, and to provide information on those deals.
-As a POC, the app has a few deals hardcoded in and the code is pretty rough. It is your job to turn this app into something useful!
+This is an iOS application developed as part of the Target Case Study to transform a basic proof-of-concept into a production-ready app. The app displays a list of current deals available at Target, supports navigation to item detail views, and integrates with Target’s public deals API.
 
-#### Requirements
-1. Fix up the list to match the item listing page design shown in the [mockups](https://www.figma.com/file/bJmbkTubmeeQCpD9c0RgjZ/iOS-Technical-Screener). Do your best to match the fonts, colors, and margins from the mockups. We don't expect your implementation to be pixel-perfect.
-2. Present the item detail page when an item is tapped on the list screen. Again, match the design shown in the [mockups](https://www.figma.com/file/bJmbkTubmeeQCpD9c0RgjZ/iOS-Technical-Screener) as best you can.
-3. The deals are currently hardcoded. Use the API at [https://api.target.com/mobile_case_study_deals/v1](https://api.target.com/mobile_case_study_deals/v1) to grab the real deals to display in the app. Your solution should make use of both of the API endpoints:
-      * Product List Endpoint: 
-        [https://api.target.com/mobile_case_study_deals/v1/deals](https://api.target.com/mobile_case_study_deals/v1/deals)
-        
-      * Product Details Endpoint:
-        `https://api.target.com/mobile_case_study_deals/v1/deals/{productId}`
-        
-        [Test Product Details for Product 1](https://api.target.com/mobile_case_study_deals/v1/deals/1)
+Features
 
-_Note: Please use UIKit at least for the deals list. While engineers are building SwiftUI experiences in the Target app today (and empowered to do so), UIKit will remain a part of the iOS landscape for some time._
+Deals List (UIKit): A clean, responsive deals list built using UITableView, matching Target’s design mockups in terms of spacing, fonts, and layout.
+Item Detail Page (SwiftUI): Displays product details using a clean SwiftUI interface with seamless data passing and state updates.
+Real API Integration:
+List: https://api.target.com/mobile_case_study_deals/v1/deals
+Detail: https://api.target.com/mobile_case_study_deals/v1/deals/{productId}
 
-#### Guidelines
-- Feel free to use any open source software you wish. Be prepared to answer questions about why you chose any libraries that you add to the project.
-- Treat this app as something you control technically. The way you chose to architect your solution will be a key aspect of the case study review.
-- This project was only tested minimally during development.  There may be bugs in the current implementation.
-- Do your best to follow modern iOS conventions.
-- Imagine that this app will continue to grow after you are done. Consider and be ready to discuss how the following engineering values fit into your chosen solution:
-	- Clean, well organized code
-	- Modern UI patterns
-	- Networking design
-	- Error handling
-	- Testability
-	- Reusability
-	- Support for different screen sizes
+#Modern Architecture:
+MVVM + Coordinator Pattern
+Combine for reactive bindings
+SOLID principles, protocol-oriented
+
+#Resilient Networking Layer:
+Decoupled service layer
+Circuit breaker support
+Custom error types & graceful error handling
+
+#Unit Tests:
+ViewModels, Networking, and Routing
+XCTest + Combine expectations
+Scalable & Adaptive UI:
+Reusable UI components
+Support for all screen sizes
+Tech Stack
+
+#Layer	Tech Used
+-UI			UIKit (Deals List), SwiftUI (Detail)
+-Architecture		MVVM + Combine + Coordinator
+-Networking		URLSession + Codable + CircuitBreaker
+-State Handling		Combine @Published, PassthroughSubject
+-Testing		XCTest, Combine, Mocks for Services & ViewModels
+-Dependency Mgmt	Swift Package Manager (SPM)
+
+#How to Run
+Clone this repo
+Open the .xcodeproj or .xcworkspace
+Make sure your scheme is set to TargetDealsApp
+Run the app on any iPhone simulator
+Boom — you’ll see live Target deals!
+Testing
+
+To run the unit tests:
+
+Cmd + U
+Covered modules:
+
+DealListViewModel
+DealDetailViewModel
+CartViewModel
+DealService
+NetworkService (mocked)
+Routing logic
+API Reference
+
+#List Endpoint:
+GET /deals
+→ Returns DealResponse containing [Deal]
+Detail Endpoint:
+GET /deals/{productId}
+→ Returns DealDetail
+Both responses are decoded using Swift Codable.
+
+#Engineering Values
+
+Value	Approach Taken
+Clean Code	Layered folder structure, protocol-oriented ViewModels
+Modern UI Patterns	UIKit + SwiftUI, reusable view configs
+Networking Design	Service abstraction + circuit breaker fallback
+Error Handling	LoadableState, APIError, retry logic
+Testability	90%+ unit test coverage, mock-driven
+Reusability	Shared UI components, base protocols
+Screen Support	Auto Layout + SwiftUI modifiers for all sizes
+
+#Why This Architecture?
+
+This app is built to scale. Features can be added as separate modules. Coordinators allow feature isolation. Combine makes state handling declarative. Protocols ensure flexibility & testability. We follow SOLID principles because we expect this app to grow with business needs.
+
+
+Built with ❤️ by Uvais
+For Target iOS Engineering Team
+
